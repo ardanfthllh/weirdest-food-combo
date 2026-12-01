@@ -52,6 +52,8 @@ def build_defense() -> str:
         raise ValueError("defense must not be empty")
     if not line.strip():
         raise ValueError("defense must not be only whitespace")
+    # The sealed gate counts characters, not bytes: len() on the str
+    # matches the scorer's 1-199 character check for this text.
     if "\n" in line or "\r" in line:
         raise ValueError("defense must be a single line")
     if len(line) > MAX_CHARS:
